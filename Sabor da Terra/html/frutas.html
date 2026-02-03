@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <title>Sabor da Terra</title>
+</head>
+
+<body>
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="imagem/lg.img.png" alt="logo">
+        </a>
+
+        <nav class="navbar">
+            <a href="Home">Inicio</a>
+            <a href="frutas.html">Frutas</a>
+            <a href="bebidas.html">Bebidas </a>
+            <a href="queijos.html">Queijos</a>
+            <a href="paes.html">Pães</a>
+        </nav>
+
+        <div class="icons">
+            <img width="45" height="50" src="https://img.icons8.com/ios-filled/50/search--v1.png" alt="search--v1" />
+            <img width="45" height="48" src="https://img.icons8.com/deco-glyph/48/shopping-cart.png"
+                alt="shopping-cart" />
+        </div>
+    </header>
+    
+    <div class="central">
+        <div class="card">
+            <h3>Kiwi</h3>
+            <img src="imagem/l-fd1bfceb880b4c2183d1d1c71b242e14.messi.png" alt="Kiwi">
+            <p class="price">R$ 8,90 KG</p>
+            <div class="quantity-controls">
+                <button class="btn-decrease" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">0</span>
+                <button class="btn-increase" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button class="btn-add-cart" onclick="addToCart(this, 'Kiwi', 8.90)">
+                🛒 Adicionar ao Carrinho
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Uva Passa</h3>
+            <img src="imagem/Uva-Passa-sem-Semente-Uniagro-Pacote-500g.neymar-removebg-preview.neymar.png" alt="Banana">
+            <p class="price">R$ 4,50 KG</p>
+            <div class="quantity-controls">
+                <button class="btn-decrease" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">0</span>
+                <button class="btn-increase" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button class="btn-add-cart" onclick="addToCart(this, 'Uva Passa', 4.50)">
+                🛒 Adicionar ao Carrinho
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Uva</h3>
+            <img src="imagem/uva-vitoria---10-embalagens-de-500g-8ynn8lu6g6-removebg-preview.png" alt="Uva">
+            <p class="price">R$ 12,50 KG</p>
+            <div class="quantity-controls">
+                <button class="btn-decrease" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">0</span>
+                <button class="btn-increase" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button class="btn-add-cart" onclick="addToCart(this, 'Uva', 12.50)">
+                🛒 Adicionar ao Carrinho
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Morango</h3>
+            <img src="imagem/MORANGO-CAIXINHA-250G-280G.baseado.png" alt="Abacaxi">
+            <p class="price">R$ 6,20 KG</p>
+            <div class="quantity-controls">
+                <button class="btn-decrease" onclick="decreaseQuantity(this)">-</button>
+                <span class="quantity">0</span>
+                <button class="btn-increase" onclick="increaseQuantity(this)">+</button>
+            </div>
+            <button class="btn-add-cart" onclick="addToCart(this, 'Morango', 6.20)">
+                🛒 Adicionar ao Carrinho
+            </button>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="imagem/lg.img.png" alt="Logo">
+            </div>
+            <div class="footer-info">
+                <p>&copy; 2026 Sabor da Terra. Todos os direitos reservados.</p>
+                <p>Contato: contato@sabordaterra.com.br | Tel: (34) 9998-0467</p>
+            </div>
+        </div>
+    </footer>

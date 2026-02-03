@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - O Sabor da Terra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/carrinho.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="cart-header">
+            <h1>
+                <div class="cart-icon">🛒</div>
+                Meu Carrinho
+            </h1>
+            <p class="cart-subtitle">Produtos selecionados • Orgânicos & Artesanais</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="cart-content">
+            <!-- Cart Items -->
+            <div class="cart-items">
+                <div id="cartItemsContainer">
+                    <!-- Items will be inserted here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="cart-summary">
+                <h2 class="summary-title">Resumo do Pedido</h2>
+
+                <!-- Coupon Section -->
+                <div class="coupon-section">
+                    <div class="coupon-title">
+                        🎟️ Cupom de Desconto
+                    </div>
+                    <div class="coupon-input-group">
+                        <input 
+                            type="text" 
+                            class="coupon-input" 
+                            id="couponInput" 
+                            placeholder="Digite o cupom"
+                            maxlength="20"
+                        >
+                        <button class="apply-coupon-btn" onclick="applyCoupon()">Aplicar</button>
+                    </div>
+                    <div id="couponMessage" class="coupon-message"></div>
+                    <div id="appliedCoupon" class="applied-coupon">
+                        <span id="appliedCouponText"></span>
+                        <button class="remove-coupon" onclick="removeCoupon()">✕</button>
+                    </div>
+
+                    <!-- Available Coupons -->
+                    <div class="available-coupons">
+                        <div class="available-coupons-title">Cupons disponíveis:</div>
+                        <span class="coupon-chip" onclick="useCouponChip('TERRA10')">TERRA10 - 10%</span>
+                        <span class="coupon-chip" onclick="useCouponChip('ORGANICO15')">ORGANICO15 - 15%</span>
+                        <span class="coupon-chip" onclick="useCouponChip('FRETE20')">FRETE20 - R$ 20</span>
+                        <span class="coupon-chip" onclick="useCouponChip('BEMVINDO')">BEMVINDO - 5%</span>
+                    </div>
+                </div>
+
+                <!-- Summary Details -->
+                <div class="summary-line">
+                    <span class="summary-label">Subtotal</span>
+                    <span class="summary-value" id="subtotal">R$ 0,00</span>
+                </div>
+
+                <div class="summary-line" id="discountLine" style="display: none;">
+                    <span class="summary-label">Desconto</span>
+                    <span class="summary-value discount-value" id="discount">- R$ 0,00</span>
+                </div>
+
+                <div class="summary-line">
+                    <div>
+                        <div class="summary-label">Frete</div>
+                        <div class="shipping-info" id="shippingInfo">Grátis acima de R$ 150,00</div>
+                    </div>
+                    <span class="summary-value" id="shipping">R$ 15,00</span>
+                </div>
+
+                <div class="total-section">
+                    <div class="total-line">
+                        <span class="total-label">Total</span>
+                        <span class="total-value" id="total">R$ 0,00</span>
+                    </div>
+
+                    <button class="checkout-btn" onclick="checkout()">
+                        Finalizar Compra
+                    </button>
+
+                    <button class="continue-shopping" onclick="continueShopping()">
+                        ← Continuar Comprando
+                    </button>
+                </div>
+
+                <!-- Security Badge -->
+                <div class="security-badge">
+                    <div class="security-icon">🔒</div>
+                    <strong>Compra 100% Segura</strong><br>
+                    Seus dados estão protegidos
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Produtos disponíveis (simulação de banco de dados)
+        const availableProducts = [
+            {
+                id: 1,
+                name: 'Kiwi',
+                price: 8.90,
+                unit: 'KG',
+                image: 'https://images.unsplash.com/photo-1585059895524-72359e06133a?w=400&q=80'
+            },
+            {
+                id: 2,
+                name: 'Uva Passa',
+                price: 4.50,
+                unit: 'KG',
+                image: 'https://images.unsplash.com/photo-1596363505729-4190a9506133?w=400&q=80'
+            },
+            {
+                id: 3,
+                name: 'Uva Vitória',
+                price: 12.50,
+                unit: 'KG',
+                image: 'https://images.unsplash.com/photo-1599819177145-c5ae85c6e024?w=400&q=80'
+            },
+            {
+                id: 4,
+                name: 'Morango',
+                price: 6.20,
+                unit: 'KG',
+                image: 'https://images.unsplash.com/photo-1543528176-61b239494933?w=400&q=80'
+            },
+            {
+                id: 5,
+                name: 'Suco de Laranja Tropicana',
+                price: 8.90,
+                unit: 'UN',
+                image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&q=80'
+            },
+            {
+                id: 6,
+                name: 'Suco de Uva Welchs',
+                price: 4.50,
+                unit: 'UN',
+                image: 'https://images.unsplash.com/photo-1610873167013-b7b8e5d49c0c?w=400&q=80'
+            }
+        ];
+
+        // Sistema de cupons
+        const coupons = {
+            'TERRA10': { type: 'percent', value: 10, description: '10% de desconto' },
+            'ORGANICO15': { type: 'percent', value: 15, description: '15% de desconto' },
+            'FRETE20': { type: 'fixed', value: 20, description: 'R$ 20 de desconto' },
+            'BEMVINDO': { type: 'percent', value: 5, description: '5% de desconto' },
+            'NATAL25': { type: 'percent', value: 25, description: '25% de desconto' },
+            'DESCONTO50': { type: 'fixed', value: 50, description: 'R$ 50 de desconto' }
+        };
+
+        // Carrinho (simulação - normalmente viria do localStorage ou backend)
+        let cart = [
+            { id: 1, quantity: 2 },
+            { id: 3, quantity: 1 },
+            { id: 4, quantity: 3 },
+            { id: 5, quantity: 2 }
+        ];
+
+        let appliedCouponCode = null;
+
+        // Renderizar itens do carrinho
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h3>Seu carrinho está vazio</h3>
+                        <p>Adicione produtos deliciosos e orgânicos!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => {
+                const product = availableProducts.find(p => p.id === item.id);
+                if (!product) return '';
+                
+                const itemTotal = product.price * item.quantity;
+                
+                return `
+                    <div class="cart-item" data-id="${item.id}">
+                        <img src="${product.image}" alt="${product.name}" class="item-image">
+                        
+                        <div class="item-details">
+                            <div class="item-name">${product.name}</div>
+                            <div class="item-price">R$ ${product.price.toFixed(2)} / ${product.unit}</div>
+                            
+                            <div class="quantity-controls">
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+                                <span class="qty-display">${item.quantity}</span>
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="item-actions">
+                            <div class="item-total">R$ ${itemTotal.toFixed(2)}</div>
+                            <button class="remove-btn" onclick="removeItem(${item.id})">🗑️ Remover</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateSummary();
+        }
+
+        // Atualizar quantidade
+        function updateQuantity(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.quantity += change;
+
+            if (item.quantity <= 0) {
+                removeItem(productId);
+                return;
+            }
+
+            renderCart();
+        }
+
+        // Remover item
+        function removeItem(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            renderCart();
+        }
+
+        // Calcular resumo
+        function updateSummary() {
+            const subtotal = cart.reduce((sum, item) => {
+                const product = availableProducts.find(p => p.id === item.id);
+                return sum + (product ? product.price * item.quantity : 0);
+            }, 0);
+
+            let discount = 0;
+            if (appliedCouponCode && coupons[appliedCouponCode]) {
+                const coupon = coupons[appliedCouponCode];
+                if (coupon.type === 'percent') {
+                    discount = subtotal * (coupon.value / 100);
+                } else {
+                    discount = coupon.value;
+                }
+            }
+
+            const shipping = subtotal >= 150 ? 0 : 15;
+            const total = subtotal - discount + shipping;
+
+            document.getElementById('subtotal').textContent = `R$ ${subtotal.toFixed(2)}`;
+            document.getElementById('shipping').textContent = shipping === 0 ? 'Grátis' : `R$ ${shipping.toFixed(2)}`;
+            document.getElementById('total').textContent = `R$ ${total.toFixed(2)}`;
+
+            // Mostrar/ocultar linha de desconto
+            const discountLine = document.getElementById('discountLine');
+            if (discount > 0) {
+                discountLine.style.display = 'flex';
+                document.getElementById('discount').textContent = `- R$ ${discount.toFixed(2)}`;
+            } else {
+                discountLine.style.display = 'none';
+            }
+
+            // Atualizar info de frete
+            const shippingInfo = document.getElementById('shippingInfo');
+            if (subtotal >= 150) {
+                shippingInfo.textContent = '🎉 Frete grátis aplicado!';
+                shippingInfo.style.color = 'var(--success)';
+            } else {
+                const remaining = 150 - subtotal;
+                shippingInfo.textContent = `Faltam R$ ${remaining.toFixed(2)} para frete grátis`;
+                shippingInfo.style.color = 'var(--brown)';
+            }
+        }
+
+        // Aplicar cupom
+        function applyCoupon() {
+            const input = document.getElementById('couponInput');
+            const code = input.value.trim().toUpperCase();
+            const message = document.getElementById('couponMessage');
+
+            if (!code) {
+                showCouponMessage('Digite um código de cupom', 'error');
+                return;
+            }
+
+            if (coupons[code]) {
+                appliedCouponCode = code;
+                const couponData = coupons[code];
+                
+                document.getElementById('appliedCouponText').textContent = 
+                    `${code} - ${couponData.description}`;
+                document.getElementById('appliedCoupon').classList.add('show');
+                
+                showCouponMessage(`✓ Cupom aplicado: ${couponData.description}!`, 'success');
+                input.value = '';
+                updateSummary();
+            } else {
+                showCouponMessage('✗ Cupom inválido ou expirado', 'error');
+            }
+        }
+
+        // Remover cupom
+        function removeCoupon() {
+            appliedCouponCode = null;
+            document.getElementById('appliedCoupon').classList.remove('show');
+            showCouponMessage('Cupom removido', 'error');
+            updateSummary();
+        }
+
+        // Mostrar mensagem do cupom
+        function showCouponMessage(text, type) {
+            const message = document.getElementById('couponMessage');
+            message.textContent = text;
+            message.className = `coupon-message ${type} show`;
+            
+            setTimeout(() => {
+                message.classList.remove('show');
+            }, 4000);
+        }
+
+        // Usar cupom do chip
+        function useCouponChip(code) {
+            document.getElementById('couponInput').value = code;
+            applyCoupon();
+        }
+
+        // Finalizar compra
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+
+            const total = document.getElementById('total').textContent;
+            alert(`🎉 Pedido confirmado!\n\nTotal: ${total}\n\nObrigado por comprar no Sabor da Terra!\nVocê receberá um email com os detalhes do pedido.`);
+        }
+
+        // Continuar comprando
+        function continueShopping() {
+            alert('Redirecionando para a loja...');
+            // window.location.href = 'index.html';
+        }
+
+        // Permitir aplicar cupom com Enter
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('couponInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    applyCoupon();
+                }
+            });
+
+            // Renderizar carrinho inicial
+            renderCart();
+        });
+    </script>
+</body>
+</html>
